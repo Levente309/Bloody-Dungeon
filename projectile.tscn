@@ -1,0 +1,62 @@
+[gd_scene load_steps=9 format=3 uid="uid://xi6gxhyw1e4r"]
+
+[ext_resource type="Texture2D" uid="uid://cjlyh82uys3a6" path="res://assets/blood_attack.png" id="1_a85iw"]
+[ext_resource type="Script" uid="uid://bm7wjpkst8d50" path="res://projectile.gd" id="1_qxf0c"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h0eri"]
+radius = 0.333328
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fvxxc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_apwv2"]
+atlas = ExtResource("1_a85iw")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kuxmf"]
+atlas = ExtResource("1_a85iw")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lluh6"]
+atlas = ExtResource("1_a85iw")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xp2pc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_apwv2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kuxmf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lluh6")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Projectile" type="CharacterBody2D"]
+scale = Vector2(3, 3)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_qxf0c")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_h0eri")
+disabled = true
+
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(-2.66666, 0)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_fvxxc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_xp2pc")
+autoplay = "default"
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_body_entered"]

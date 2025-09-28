@@ -1,0 +1,5 @@
+karakter neve: névtelen-"te" a (játékos neve)
+játék: bloody dungeons
+movement: nyilak
+egy vérrel borított szobában találod magad.Rejtélyes entitások és hangok vezsnek körül. Az egyetlen esélyed a túlélésre könnyen vezethet a véghez is: a saját véreddel fogsz szembeszállni ellenfeleid ellen.
+Tárd fel a titkait ennek a sötét helynek és küzdj a túlélésért!

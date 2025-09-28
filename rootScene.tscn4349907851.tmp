@@ -1,0 +1,196 @@
+[gd_scene load_steps=19 format=3 uid="uid://b71d2olhxayj"]
+
+[ext_resource type="Script" uid="uid://bfpr1ak5gw3s2" path="res://character_body_2d.gd" id="1_f43kg"]
+[ext_resource type="Texture2D" uid="uid://dfayccmnq6fys" path="res://assets/room-1.png" id="1_sb6ga"]
+[ext_resource type="Texture2D" uid="uid://bovjk7xu0fufu" path="res://assets/character_movement.png" id="4_gbj83"]
+[ext_resource type="Script" uid="uid://dgq0uh3x0ixup" path="res://map.gd" id="4_ttco6"]
+[ext_resource type="Texture2D" uid="uid://brlpipa2rml3p" path="res://assets/hallway-2.png" id="5_gbj83"]
+[ext_resource type="Texture2D" uid="uid://cd0tgrl33whk6" path="res://assets/teleport_helyett-1.png" id="6_l2tfd"]
+[ext_resource type="Texture2D" uid="uid://r02134esqf86" path="res://assets/healthbar.png" id="6_pacbp"]
+[ext_resource type="Texture2D" uid="uid://ceguhg3wkst5b" path="res://assets/mindenholis_egy_lyuk-1.png" id="9_laywa"]
+[ext_resource type="Script" uid="uid://3lg68aq2cga5" path="res://area_2d.gd" id="9_qe1oo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sb6ga"]
+size = Vector2(22.8108, 33.1335)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l2tfd"]
+atlas = ExtResource("4_gbj83")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_25phc"]
+atlas = ExtResource("4_gbj83")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pacbp"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l2tfd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_25phc")
+}],
+"loop": true,
+"name": &"default",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ttco6"]
+size = Vector2(125.182, 905.364)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gbj83"]
+size = Vector2(1506.3, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_25phc"]
+size = Vector2(452, 48.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pacbp"]
+size = Vector2(181.5, 1769)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tq7v1"]
+size = Vector2(134, 134)
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(754.5, 455.5)
+scale = Vector2(15.05, 20.1556)
+texture = ExtResource("1_sb6ga")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Sprite2D"]
+texture_filter = 1
+position = Vector2(-0.697673, -66.7556)
+scale = Vector2(0.688757, 0.739455)
+texture = ExtResource("5_gbj83")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="."]
+position = Vector2(967, 470)
+script = ExtResource("1_f43kg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
+position = Vector2(-141.071, -58.5)
+scale = Vector2(6.14363, 6.30781)
+shape = SubResource("RectangleShape2D_sb6ga")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D"]
+position = Vector2(-137, -37)
+scale = Vector2(7.25931, 8.0914)
+sprite_frames = SubResource("SpriteFrames_pacbp")
+frame = 1
+frame_progress = 0.932669
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D"]
+
+[node name="Map" type="Node2D" parent="."]
+script = ExtResource("4_ttco6")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Map"]
+position = Vector2(959, 449)
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Map/StaticBody2D"]
+position = Vector2(500, -17.3179)
+shape = SubResource("RectangleShape2D_ttco6")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Map/StaticBody2D"]
+position = Vector2(-193, 458)
+shape = SubResource("RectangleShape2D_gbj83")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/StaticBody2D"]
+position = Vector2(-875, -18)
+shape = SubResource("RectangleShape2D_ttco6")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Map/StaticBody2D"]
+position = Vector2(195, -454)
+shape = SubResource("RectangleShape2D_25phc")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="Map/StaticBody2D"]
+position = Vector2(-570, -451)
+shape = SubResource("RectangleShape2D_25phc")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="Map/StaticBody2D"]
+position = Vector2(-551, -2146)
+shape = SubResource("RectangleShape2D_25phc")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Map/StaticBody2D/CollisionShape2D8"]
+
+[node name="életerő" type="TextureRect" parent="Map/StaticBody2D/CollisionShape2D8/CanvasLayer"]
+clip_contents = true
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -1211.0
+offset_bottom = 558.0
+grow_horizontal = 0
+texture = ExtResource("6_pacbp")
+stretch_mode = 4
+
+[node name="CollisionShape2D10" type="CollisionShape2D" parent="Map/StaticBody2D"]
+position = Vector2(-545, -2198)
+shape = SubResource("RectangleShape2D_25phc")
+
+[node name="CollisionShape2D11" type="CollisionShape2D" parent="Map/StaticBody2D"]
+position = Vector2(149, -2195)
+shape = SubResource("RectangleShape2D_25phc")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Map/StaticBody2D/CollisionShape2D11"]
+
+[node name="CollisionShape2D9" type="CollisionShape2D" parent="Map/StaticBody2D"]
+position = Vector2(152, -2153)
+shape = SubResource("RectangleShape2D_25phc")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="Map/StaticBody2D"]
+position = Vector2(190.25, -1364.5)
+shape = SubResource("RectangleShape2D_pacbp")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="Map/StaticBody2D"]
+position = Vector2(-630, -1349)
+shape = SubResource("RectangleShape2D_pacbp")
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+
+[node name="Sprite2D3" type="Sprite2D" parent="."]
+position = Vector2(678, -383)
+scale = Vector2(10.3391, 17.5542)
+texture = ExtResource("6_l2tfd")
+
+[node name="Sprite2D" type="Sprite2D" parent="Sprite2D3"]
+position = Vector2(117.418, -132.219)
+scale = Vector2(1.34766, 1.08552)
+texture = ExtResource("9_laywa")
+
+[node name="Sprite2D4" type="Sprite2D" parent="."]
+position = Vector2(684, -2170)
+scale = Vector2(10.3391, 17.5542)
+texture = ExtResource("6_l2tfd")
+
+[node name="Sprite2D" type="Sprite2D" parent="Sprite2D4"]
+
+[node name="Area2D" type="Area2D" parent="."]
+script = ExtResource("9_qe1oo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(1177, -406)
+shape = SubResource("RectangleShape2D_tq7v1")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Area2D/CollisionShape2D"]
+
+[node name="Panel" type="Panel" parent="Area2D/CollisionShape2D/CanvasLayer"]
+clip_contents = true
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+localize_numeral_system = false
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Area2D/CollisionShape2D/CanvasLayer/Panel"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+text = "This is a skull"
+
+[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
+[connection signal="body_exited" from="Area2D" to="Area2D" method="_on_body_exited"]
